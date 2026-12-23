@@ -1,47 +1,38 @@
-# Análise de Desempenho de Vendas - Projeto Completo de BI
+# Análise de desempenho de vendas
 
-### Sobre o Projeto
-Este projeto demonstra um fluxo de trabalho de ponta a ponta em **Análise de Dados** e **Business Intelligence (BI)**. O objetivo foi explorar e extrair insights de um conjunto de dados de vendas de uma loja de varejo, usando **Python** para a análise profunda e **Power BI** para a criação de um dashboard interativo para tomada de decisões estratégicas.
+Do arquivo de vendas ao painel: limpeza, conferência dos totais e gráficos para responder o que vende mais, onde e quando.
 
-### Tecnologias Utilizadas
--   **Python**: Linguagem de programação para manipulação e análise de dados.
--   **Pandas**: Biblioteca para limpeza e transformação dos dados.
--   **Matplotlib** e **Seaborn**: Para a criação de visualizações exploratórias.
--   **Power BI**: Ferramenta de Business Intelligence para a construção do dashboard final.
--   **Git** e **GitHub**: Para controle de versão e hospedagem do projeto.
+![Painel com total vendido, vendas por categoria, por cidade e por mês](docs/painel.png)
 
----
+> Os dados são **fictícios**, gerados por `data/raw/gerar_dados.py`. São 10.000 vendas entre agosto de 2022 e agosto de 2025.
 
-### O Processo de Análise e os Primeiros Insights
+## O que os dados mostram
 
-O primeiro passo foi a análise exploratória dos dados usando **Python** e o **Jupyter Notebook**. Esta etapa foi crucial para identificar tendências, padrões e anomalias antes de construir o dashboard.
+- **Total:** R$ 12.761.422,50, com média de R$ 1.276,14 por venda.
+- **Categorias:** Decoração (R$ 2,71 milhões) e Ferramentas (R$ 2,70 milhões) lideram. Roupas fica por último, com R$ 2,41 milhões.
+- **Cidades:** a diferença entre a primeira (Salvador) e a última (Porto Alegre) é de cerca de 5%.
+- **Meses:** as vendas variam entre R$ 276 mil e R$ 409 mil, em torno de uma média de R$ 354 mil. Não há sazonalidade clara, o que é esperado em dados sorteados.
 
-* **Vendas por Categoria**: Este gráfico revelou o desempenho de vendas de cada categoria de produto, mostrando que a categoria "Roupas" teve a menor receita total.
-    ![Gráfico de Vendas por Categoria](grafico1.png)
+## Tecnologias
 
-* **Sazonalidade das Vendas**: A análise temporal demonstrou um padrão de vendas cíclico, com picos significativos no final de cada ano, especialmente em novembro e dezembro, o que sugere a influência de feriados e eventos como a Black Friday.
-    ![Gráfico de Sazonalidade](grafico2.png)
+Python, Pandas, Matplotlib, Seaborn, Jupyter e Power BI.
 
----
-### O Produto Final: Dashboard de BI no Power BI
+## Como rodar
 
-Com os dados limpos e os insights iniciais extraídos, a etapa final foi criar um dashboard interativo no **Power BI**. Este dashboard serve como uma ferramenta de BI para que qualquer pessoa de negócio possa monitorar o desempenho das vendas.
+```bash
+git clone https://github.com/Cor4l92/analise-desempenho-vendas-bi.git
+cd analise-desempenho-vendas-bi
+pip install -r requirements.txt
+python gerar_graficos.py
+```
 
-#### Componentes do Dashboard
+O script confere se cada total é igual a preço vezes quantidade, mostra os números no terminal e gera a imagem acima.
 
-* **Visão Geral de Vendas**: Um cartão de métricas mostra o total de vendas.
-* **Distribuição de Vendas**: Gráficos de barras detalham o desempenho de vendas por categoria e cidade.
-* **Análise Temporal**: Um gráfico de linha exibe a tendência de vendas ao longo do tempo.
+## Arquivos
 
-![Visão geral do Dashboard](dashboard/pbi.jpg)
-![Gráfico de Vendas por Categoria e Cidade](dashboard/pbi2.jpg)
-![Análise de Vendas Detalhada](dashboard/pb3.jpg)
-
----
-
-### Como Rodar o Projeto
-Para replicar este projeto, siga estes passos:
-1.  Clone o repositório: `git clone https://github.com/Cor4l92/analise-desempenho-vendas-bi.git`
-2.  Instale as bibliotecas Python: `pip install pandas matplotlib seaborn notebook`
-3.  Execute o Jupyter Notebook na pasta `notebook/`: `jupyter notebook --browser=edge`
-4.  Abra o arquivo `.pbix` na pasta `dashboard/` com o Power BI Desktop.
+| Caminho | Conteúdo |
+| --- | --- |
+| `gerar_graficos.py` | Conferência dos dados e painel em imagem |
+| `notebook/analise_vendas.ipynb` | Análise exploratória passo a passo |
+| `data/raw/` | Dados e script que os gera |
+| `dashboard/PLANILHATESTE.pbix` | Primeira versão no Power BI. A leitura das casas decimais precisa ser corrigida, por isso use os números deste README |
